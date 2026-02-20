@@ -1,0 +1,7 @@
+pc_id: "A"
+pb_url: "http://127.0.0.1:8090"
+
+printers:
+  "LabelPrinter":
+    name: "Zebra"
+    raw: "zpl" # empty for PDF mode, "tspl2" or "zpl" for raw mode

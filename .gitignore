@@ -1,0 +1,15 @@
+# Binaries
+*.exe
+!SumatraPDF-3.5.2-64.exe
+!PDFtoPrinter.exe
+!nssm.exe
+!printer_service.exe
+
+# Config (contains secrets)
+config.yaml
+
+# Go build artifacts
+/pb-print-sidecar
+
+# Temp print files
+printjob-*

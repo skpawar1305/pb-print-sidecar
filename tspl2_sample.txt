@@ -1,0 +1,40 @@
+SIZE 101 mm,74 mm
+GAP 3 mm,0 mm
+SPEED 3
+DENSITY 7
+DIRECTION 1
+
+; ==========================================
+; PAGE 1: ZOMBIE ANTIDOTE (With Barcode)
+; ==========================================
+CLS
+BOX 10,10,550,280,4
+
+; Black Header Bar (Text + Reverse)
+TEXT 30,30,"3",0,1,1,"ZOMBIE ANTIDOTE"
+REVERSE 20,20,500,50
+
+; Left Side Details
+TEXT 30,80,"2",0,1,1,"DOSAGE: 100% PURE"
+TEXT 30,110,"2",0,1,1,"EXPIRY: NEVER"
+
+; Bottom Barcode (Code 128)
+BARCODE 40,150,"128",80,1,0,2,2,"BRAINS-01"
+
+PRINT 1
+
+; ==========================================
+; PAGE 2: SCAN ME (With M2 QR Code)
+; ==========================================
+CLS
+BOX 10,10,550,280,4
+
+; Left Side Text
+TEXT 20,50,"3",0,1,1,"SCAN ME"
+TEXT 20,100,"2",0,1,1,"(Standard M2)"
+
+; Right Side QR Code
+; Using the working M2/S7 fix
+QRCODE 350,50,L,5,A,0,M2,S7,"https://youtu.be/dQw4w9WgXcQ"
+
+PRINT 1
