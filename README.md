@@ -84,5 +84,4 @@ printer_service.exe -service update   # stop for binary replacement
 |---|---|
 | `SumatraPDF-3.5.2-64.exe` | PDF printing on Windows |
 | `PDFtoPrinter.exe` | Alternative PDF printer |
-| `nssm.exe` | Alternative service manager (optional) |
 | `tspl2_sample.txt` | Sample TSPL2 label for testing |
