@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build binaries
+        run: |
+          mkdir -p dist/windows-amd64 dist/linux-amd64 dist/linux-arm64
+
+          GOOS=windows GOARCH=amd64 go build -ldflags="-s -w" -o dist/windows-amd64/printer-service.exe .
+          GOOS=linux   GOARCH=amd64 go build -ldflags="-s -w" -o dist/linux-amd64/printer-service .
+          GOOS=linux   GOARCH=arm64 go build -ldflags="-s -w" -o dist/linux-arm64/printer-service .
+
+          cp SumatraPDF-3.5.2-64.exe config.example.yaml dist/windows-amd64/
+          cp config.example.yaml dist/linux-amd64/
+          cp config.example.yaml dist/linux-arm64/
+
+      - name: Create zip archives
+        run: |
+          cd dist
+          zip -r pb-print-sidecar-windows-amd64.zip windows-amd64/
+          zip -r pb-print-sidecar-linux-amd64.zip   linux-amd64/
+          zip -r pb-print-sidecar-linux-arm64.zip   linux-arm64/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/pb-print-sidecar-windows-amd64.zip
+            dist/pb-print-sidecar-linux-amd64.zip
+            dist/pb-print-sidecar-linux-arm64.zip
